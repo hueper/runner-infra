@@ -10,6 +10,13 @@ systemctl enable --now docker
 # ---------- Runner user ----------
 useradd -m -G docker runner
 
+# ---------- AWS CLI ----------
+apt-get update
+apt-get install -y unzip
+curl -s "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "/tmp/awscliv2.zip"
+unzip -q /tmp/awscliv2.zip -d /tmp
+/tmp/aws/install
+
 # ---------- GitHub Actions runner ----------
 RUNNER_DIR=/home/runner/actions-runner
 mkdir -p "$RUNNER_DIR"
@@ -48,7 +55,7 @@ su - runner -c '\
     --url "https://github.com/${github_repo}" \
     --token "'"$REG_TOKEN"'" \
     --name "'"$RUNNER_NAME"'" \
-    --labels "${runner_labels}" \
+    --labels "self-hosted,linux,x64,docker-heavy" \
     --unattended \
     --replace'
 
