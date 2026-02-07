@@ -3,7 +3,8 @@ set -euo pipefail
 exec > /var/log/runner-setup.log 2>&1
 
 # ---------- Docker ----------
-dnf install -y docker
+apt-get update
+apt-get install -y docker.io
 systemctl enable --now docker
 
 # ---------- Runner user ----------
