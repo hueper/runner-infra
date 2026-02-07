@@ -50,7 +50,7 @@ data "aws_ami" "al2023" {
 
 resource "aws_security_group" "runner" {
   name_prefix = "github-runner-"
-  description = "GitHub Actions runner — egress only, zero inbound"
+  description = "GitHub Actions runner - egress only, zero inbound"
   vpc_id      = data.aws_vpc.default.id
 
   egress {
