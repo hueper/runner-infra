@@ -33,7 +33,7 @@ Alternatively, supply variables via `TF_VAR_github_pat` env var or a `.tfvars` f
 
 | Resource | Details |
 |---|---|
-| EC2 instance | `t3.large`, 200 GB `gp3` root volume, Amazon Linux 2023 |
+| EC2 instance | `t3.large`, 200 GB `gp3` root volume, Ubuntu 22.04 LTS |
 | Security group | All egress, zero ingress |
 | IAM role | SSM Session Manager access only — no ECR/AWS permissions (the workflow's OIDC role handles that) |
 
