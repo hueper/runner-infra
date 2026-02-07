@@ -47,7 +47,7 @@ If the runner doesn't appear in GitHub after apply, check the bootstrap log:
 
 ```bash
 # Connect via SSM (command shown in terraform output)
-aws ssm start-session --target <instance-id> --region eu-west-1
+aws ssm start-session --target <instance-id> --region eu-central-1
 
 # Inside the instance
 cat /var/log/runner-setup.log

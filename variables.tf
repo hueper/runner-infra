@@ -1,7 +1,7 @@
 variable "aws_region" {
   description = "AWS region for the runner instance"
   type        = string
-  default     = "eu-west-1"
+  default     = "eu-central-1"
 }
 
 variable "github_repo" {
